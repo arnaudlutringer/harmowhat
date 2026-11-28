@@ -93,7 +93,9 @@
         <button class="trial" @click="start(true)">Un<br />essai</button>
         <!-- Matchs (fonctionnalité en préparation) : jouer la partie comme un défi, que d'autres pourront relever. -->
         <button v-if="matchs" class="trial" @click="start(false, true)">⚔️<br />Défier</button>
-        <button class="start" @click="start()">C'est parti&nbsp;!</button>
+        <!-- Sur l'onglet Règles : « Jouer » mène d'abord à l'onglet Jouer, pour choisir ses réglages. -->
+        <button v-if="tab === 'regles'" class="start" @click="tab = 'jouer'">Jouer</button>
+        <button v-else class="start" @click="start()">C'est parti&nbsp;!</button>
       </div>
     </ion-footer>
   </ion-page>
