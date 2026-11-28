@@ -137,15 +137,7 @@
               <ion-button expand="block" size="large" :disabled="!drunkTried" @click="next">Suivant</ion-button>
             </template>
 
-            <!-- 8. Le compte du joueur : nom et pays, pour les classements. -->
-            <template v-else-if="step === 8">
-              <p class="lead">Comment t'appelles-tu, et d'où joues-tu ?</p>
-              <player-settings class="account" hide-id />
-              <p class="later">Tu pourras modifier ces informations plus tard, dans Paramètres › Mon compte.</p>
-              <ion-button expand="block" size="large" @click="next">Suivant</ion-button>
-            </template>
-
-            <!-- 9. C'est parti -->
+            <!-- 8. C'est parti (le prénom est demandé à la fin de la première partie, pour les classements). -->
             <template v-else>
               <div class="big" aria-hidden="true">🏆</div>
               <p class="lead">Maintenant tu es prêt !</p>
@@ -166,7 +158,6 @@ import { useRoute } from 'vue-router'
 import { playArpeggio, playTuningFork, stopAll } from '@/audio/engine'
 import ChoiceRow from '@/components/ChoiceRow.vue'
 import MedalDot, { type MedalKind } from '@/components/MedalDot.vue'
-import PlayerSettings from '@/components/PlayerSettings.vue'
 import { GAME_ICONS } from '@/games/icons'
 import { INSTRUMENTS, selectedInstrument, setInstrument, type InstrumentId } from '@/audio/instruments'
 import { usePlaying } from '@/composables/usePlaying'
@@ -174,7 +165,7 @@ import { chooseEnding, endingFor, endingsFor, playEnding, type Ending, type Endi
 import { markTutorialDone } from '@/tutorial'
 import { trophyEvent } from '@/games/trophies'
 
-const STEPS = 9
+const STEPS = 8
 
 /** Écran des médailles : bronze, argent, or pour un sans faute à chaque niveau, le diamant pour le GOAT. */
 const MEDALS: { kind: MedalKind; text: string }[] = [
@@ -542,15 +533,6 @@ onIonViewWillLeave(stopAll)
   border-color: var(--ion-color-secondary);
 }
 /* Écran du compte : le formulaire sur toute la largeur, la mention « modifiable plus tard » en petit. */
-.account {
-  width: 100%;
-  text-align: left;
-}
-.later {
-  margin: 4px 0 0;
-  font-size: 12px;
-  color: var(--ion-color-medium);
-}
 /* Consigne sous la question des écrans de choix. */
 .how {
   margin: -8px 0 4px;
